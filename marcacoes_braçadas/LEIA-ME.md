@@ -34,7 +34,7 @@ Resultado: as duas pessoas discordam em média 0,46 braçada por nadador; contar
 
 ## `teste_cego_paris2024/`
 
-O teste cego do sistema final, em 4 trechos de finais de natação dos Jogos de Paris 2024 (transmissão da CazéTV no YouTube). Os trechos foram escolhidos por uma regra escrita antes de abrir os vídeos: a primeira tomada contínua em plano aberto, com as 8 raias, depois da saída, com 6 s ou mais, em velocidade real, até 10 s. As braçadas foram marcadas antes de o sistema rodar, e o sistema rodou uma única vez.
+O primeiro teste cego do sistema final, ainda com o detector anterior, em 4 trechos de finais de natação dos Jogos de Paris 2024 (transmissão da CazéTV no YouTube). Os trechos foram escolhidos por uma regra escrita antes de abrir os vídeos: a primeira tomada contínua em plano aberto, com as 8 raias, depois da saída, com 6 s ou mais, em velocidade real, até 10 s. As braçadas foram marcadas antes de o sistema rodar, e o sistema rodou uma única vez.
 
 | Trecho (coluna `video`) | Prova | Nado | Vídeo do YouTube | Trecho na transmissão (s) | Duração |
 |---|---|---|---|---|---|
@@ -53,3 +53,24 @@ O teste cego do sistema final, em 4 trechos de finais de natação dos Jogos de 
 | `bracadas_teste_cego_revistas.csv` | As mesmas marcas sem 4 braçadas cortadas pelo fim do vídeo, retiradas pelo anotador ao rever as marcas depois da execução: trecho 1, raias 1 e 6 (7,891 s); trecho 3, raia 2 (6,573 s); trecho 4, raia 6 (8,115 s). |
 
 Resultado: erro médio de 0,98 braçada por nadador com as marcas usadas na execução, e de 0,86 com as marcas revistas.
+
+## `teste_cego_santiago2023/`
+
+O segundo teste cego do sistema final, em 4 trechos de finais dos Jogos Pan-Americanos de Santiago 2023 (transmissão da Panam Sports no YouTube, 30 quadros por segundo). Só borboleta e crawl. Os trechos foram escolhidos pela regra do teste de Paris, escrita antes de abrir os vídeos: a primeira tomada contínua em plano aberto, com todas as raias, a partir de 10 s depois da saída, com 6 s ou mais, em velocidade real, até 10 s. Uma tomada em que um nadador sai da imagem não vale. As braçadas foram marcadas antes de o sistema rodar, e o sistema rodou uma única vez com cada detector, o atual e o anterior.
+
+| Trecho (coluna `video`) | Prova | Nado | Vídeo do YouTube | Trecho na transmissão (s) | Duração |
+|---|---|---|---|---|---|
+| `cego3_t1_100borboletaF` | 100 m borboleta feminino | borboleta | `2otLMoldvqs` | 168,335 a 177,077 | 8,78 s |
+| `cego3_t2b_400livreF` | 400 m livre feminino | crawl | `FJTbS7fMd6E` | 725,233 a 735,200 | 10,01 s |
+| `cego3_t3_100borboletaM` | 100 m borboleta masculino | borboleta | `2otLMoldvqs` | 1.428,060 a 1.438,037 | 10,01 s |
+| `cego3_t4_400livreM` | 400 m livre masculino | crawl | `FJTbS7fMd6E` | 1.774,167 a 1.784,133 | 10,01 s |
+
+- O tempo das marcas conta a partir do primeiro quadro do trecho.
+- A raia 1 é a de cima da imagem, e a 8, a de baixo.
+- Nos trechos 2 e 4, a câmera gira devagar ao longo da prova, sem troca de câmera, e aparece uma seta de mouse que já vem no vídeo publicado.
+
+| Arquivo | O que é |
+|---|---|
+| `bracadas_teste_cego.csv` | As marcas usadas na execução, como foram feitas: 345 braçadas de 32 nadadores. |
+
+Resultado: erro médio de 2,08 braçadas por nadador com o detector atual e de 2,58 com o anterior.

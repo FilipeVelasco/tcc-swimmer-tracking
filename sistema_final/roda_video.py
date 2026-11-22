@@ -14,11 +14,15 @@ sys.path.insert(0, str(AQUI))          # os módulos ficam ao lado deste arquivo
 
 NADOS_VALIDADOS = ("crawl", "borboleta")
 # Pesos com que o sistema foi medido, pelo SHA-1 do arquivo. Outros pesos rodam, com aviso.
-# O treino final do detector deixou dois arquivos com os mesmos pesos e SHA-1 diferentes (os 659 registros internos
-# são idênticos; só muda o nome da pasta interna). Os dois valem como "os da medida".
+# O detector é o treinado com o conjunto público e os quadros novos que marcamos (yolo11m_640_final_dados_novos.pt).
 DETECTORES_DA_MEDIDA = {
-    "8efbe3803b0d9232f4356b1c3388d62a0522ff31": "os da medida (yolo11m_640_final_14_competicoes.pt; é o last.pt e o modelo_final.pt do treino final)",
-    "870abf365d3054c941ef42bcf665f129eb682785": "os da medida (best.pt do treino final: mesmos pesos em outro arquivo)",
+    "d23537dd2a6315d86b714a115341d21cc5c72855": "os da medida (yolo11m_640_final_dados_novos.pt; é o last.pt do treino final)",
+}
+# O detector anterior, treinado só com o conjunto público, ainda roda, com aviso. O treino dele deixou dois arquivos com
+# os mesmos pesos e SHA-1 diferentes (os 659 registros internos são idênticos; só muda o nome da pasta interna).
+DETECTORES_ANTERIORES = {
+    "8efbe3803b0d9232f4356b1c3388d62a0522ff31": "yolo11m_640_final_14_competicoes.pt (last.pt do treino final)",
+    "870abf365d3054c941ef42bcf665f129eb682785": "yolo11m_640_final_14_competicoes (best.pt: mesmos pesos em outro arquivo)",
 }
 CONTADOR_DA_MEDIDA = "a68ec2226554d402089121daa5e6f046aa701734"      # contador_rede_pesos.pt
 
@@ -43,7 +47,7 @@ def argumentos():
     p.add_argument("--nadadores", type=int, help="quantos nadadores aparecem (um por raia); sem ele, o número é estimado")
     p.add_argument("--nado", choices=NADOS_VALIDADOS, help="o nado do vídeo")
     p.add_argument("--saida", help="pasta de saída (padrão: saidas/<nome do vídeo>, ao lado deste arquivo)")
-    p.add_argument("--detector", default=str(AQUI / "yolo11m_640_final_14_competicoes.pt"), help="pesos do detector")
+    p.add_argument("--detector", default=str(AQUI / "yolo11m_640_final_dados_novos.pt"), help="pesos do detector")
     p.add_argument("--contador", default=str(AQUI / "contador_rede_pesos.pt"), help="pesos da rede de contagem")
     p.add_argument("--sem-video", action="store_true", help="não grava o vídeo anotado")
     p.add_argument("--so-deteccao", action="store_true", help="roda só o detector e para")
@@ -271,6 +275,9 @@ def main():
     sha_det = sha1(detector)
     if sha_det in DETECTORES_DA_MEDIDA:
         print(f"pesos do detector: {DETECTORES_DA_MEDIDA[sha_det]}", flush=True)
+    elif sha_det in DETECTORES_ANTERIORES:
+        avisa(f"os pesos do detector são os do detector ANTERIOR ({DETECTORES_ANTERIORES[sha_det]}); os números atuais são do "
+              "detector com os dados novos (yolo11m_640_final_dados_novos.pt)")
     else:
         avisa(f"os pesos do detector não são os da medida (SHA-1 {sha_det}); os números do trabalho não valem para eles")
     sha_cont = None

@@ -23,7 +23,7 @@ python roda_video.py prova.mp4 --nado borboleta --nadadores 8
 | `--nado` | `crawl` ou `borboleta`. Quem roda informa; o sistema não reconhece o nado. Outro nado é recusado. |
 | `--nadadores N` | Quantos nadadores aparecem, um por raia. Sem ele, o número é estimado (veja abaixo). |
 | `--saida PASTA` | Onde gravar. Padrão: `saidas/<nome do vídeo>`, dentro desta pasta. |
-| `--detector CAMINHO` | Pesos do detector. Padrão: `yolo11m_640_final_14_competicoes.pt`, desta pasta. |
+| `--detector CAMINHO` | Pesos do detector. Padrão: `yolo11m_640_final_dados_novos.pt`, desta pasta. |
 | `--contador CAMINHO` | Pesos da rede de contagem. Padrão: `contador_rede_pesos.pt`, desta pasta. |
 | `--sem-video` | Não grava o vídeo anotado. |
 | `--so-deteccao` | Roda só o detector e para. A detecção fica guardada para a próxima vez. |
@@ -34,7 +34,7 @@ O comando começa dizendo o vídeo, onde o detector vai rodar (`cpu` ou o nome d
 
 ```
 vídeo: prova.mp4 | 169 quadros, 29.97 q/s, 1920x1080 | dispositivo: cpu
-pesos do detector: os da medida (yolo11m_640_final_14_competicoes.pt; é o last.pt e o modelo_final.pt do treino final)
+pesos do detector: os da medida (yolo11m_640_final_dados_novos.pt; é o last.pt do treino final)
 pesos do contador: os da medida (contador_rede_pesos.pt)
 ```
 
@@ -72,11 +72,13 @@ Com um nadador só, não há quem confundir: o vídeo é contado inteiro, e o co
 
 O `requirements.txt` traz as versões com que o sistema foi medido. Uma instalação do zero a partir dele não foi testada.
 
-Os pesos do detector são o `last.pt` do treino final. Esse treino deixou dois arquivos com os mesmos pesos e SHA-1 diferentes (só muda o nome de uma pasta dentro do arquivo), e o comando aceita os dois:
+Os pesos do detector são o `last.pt` do treino final com os dados novos (veja [`../treinamento`](../treinamento/LEIA-ME.md)), SHA-1 `d23537dd2a6315d86b714a115341d21cc5c72855`. Os números do trabalho valem para esses pesos.
 
-| Arquivo do treino | SHA-1 |
+O detector anterior, treinado só com o conjunto público, saiu desta pasta e está no histórico do repositório (`git show 779e595:sistema_final/yolo11m_640_final_14_competicoes.pt > anterior.pt`). Ele ainda roda, com `--detector`, mas o comando avisa que os números atuais não são dele. O treino dele deixou dois arquivos com os mesmos pesos e SHA-1 diferentes (só muda o nome de uma pasta dentro do arquivo), e o comando reconhece os dois:
+
+| Arquivo do treino anterior | SHA-1 |
 |---|---|
-| `last.pt`, o que está aqui | `8efbe3803b0d9232f4356b1c3388d62a0522ff31` |
+| `last.pt`, o que estava aqui | `8efbe3803b0d9232f4356b1c3388d62a0522ff31` |
 | `best.pt` | `870abf365d3054c941ef42bcf665f129eb682785` |
 
 ## O que sai
@@ -137,8 +139,13 @@ Três cuidados ao ler:
 
 Os números estão no texto do TCC, com as ressalvas de cada um:
 
-- Nos 79 nadadores dos vídeos de desenvolvimento, o erro médio é de 1,29 braçada quando a prova medida fica fora do treino da rede, e de 1,41 quando a competição inteira fica fora.
-- No teste cego, o sistema rodou uma única vez, sem ajuste, em 4 trechos de finais de Paris 2024 que nunca tinha visto. Foram 32 nadadores, marcados antes de o sistema rodar (marcas em [`../marcacoes_braçadas/teste_cego_paris2024`](../marcacoes_braçadas/teste_cego_paris2024)). O erro médio foi de 0,98 braçada por nadador. Ao rever as marcas, o anotador retirou 4 braçadas cortadas pelo fim do vídeo, e o erro passou a 0,86.
+- Nos 79 nadadores dos vídeos de desenvolvimento, com o detector atual, o erro médio é de 1,10 braçada quando a prova medida fica fora do treino da rede (média de dois treinos da rede, com sorteios diferentes). Com o detector anterior, nas mesmas condições, era de 1,26.
+  - Para medir, cada trilha do detector atual recebe a raia da trilha do detector anterior com que coincide em pelo menos 20% dos quadros. Esse limite foi baixado de 50% depois da medida, porque com 50% uma trilha certa, e mais longa que a anterior, ficava sem raia. Com 50%, o erro é de 1,21.
+  - Com o detector anterior, o erro era de 1,29 na média de três treinos da rede, e de 1,41 quando a competição inteira ficava fora do treino da rede. Esses dois números não foram medidos de novo com o detector atual.
+- No teste cego de Paris, o sistema rodou uma única vez, sem ajuste e ainda com o detector anterior, em 4 trechos de finais de Paris 2024 que nunca tinha visto. Foram 32 nadadores, marcados antes de o sistema rodar (marcas em [`../marcacoes_braçadas/teste_cego_paris2024`](../marcacoes_braçadas/teste_cego_paris2024)). O erro médio foi de 0,98 braçada por nadador. Ao rever as marcas, o anotador retirou 4 braçadas cortadas pelo fim do vídeo, e o erro passou a 0,86.
+- No teste cego de Santiago, o sistema rodou uma única vez com cada detector, sem ajuste, em 4 trechos de finais dos Jogos Pan-Americanos de Santiago 2023, outra transmissão. Foram 32 nadadores, marcados antes de o sistema rodar (marcas em [`../marcacoes_braçadas/teste_cego_santiago2023`](../marcacoes_braçadas/teste_cego_santiago2023)).
+  - O erro médio foi de 2,08 braçadas por nadador com o detector atual (1,00 na borboleta e 3,16 no crawl) e de 2,58 com o anterior, que perdeu 2 dos 32 nadadores.
+  - O erro maior que o de Paris vem da escolha da contagem: a rede achou ritmo irregular em 22 das 32 raias, e nelas valeu o respingo. Onde valeu a rede, o erro foi de 0,60; onde valeu o respingo, de 2,75.
 - Um primeiro teste cego, com uma versão anterior da etapa de raias, deu 2,75 braçadas numa prova inteira e 0,75 em vídeos de um nadador.
 - Duas pessoas contando os mesmos 33 nadadores discordam, em média, 0,46 braçada.
 
@@ -153,7 +160,7 @@ Os números estão no texto do TCC, com as ressalvas de cada um:
 | `contador_respingo.py` | A contagem pelo respingo. |
 | `contador_rede.py` | A contagem pela rede e a regra que escolhe entre as duas. |
 | `contador_rede_pesos.pt` | Os pesos da rede de contagem (SHA-1 `a68ec2226554d402089121daa5e6f046aa701734`). |
-| `yolo11m_640_final_14_competicoes.pt` | Os pesos do detector (SHA-1 `8efbe3803b0d9232f4356b1c3388d62a0522ff31`). |
+| `yolo11m_640_final_dados_novos.pt` | Os pesos do detector (SHA-1 `d23537dd2a6315d86b714a115341d21cc5c72855`). |
 | `requirements.txt` | As versões das bibliotecas da medida. |
 
 As funções de `rastreamento.py`, `agrupa_raias.py` e dos dois contadores vêm do notebook com que o sistema foi medido. Na preparação para a publicação, só os comentários e os textos dos avisos foram revistos, e a conferência abaixo mostra que o resultado não mudou.
@@ -171,6 +178,12 @@ Em seguinte entraram a estimativa do número de nadadores e a troca de câmera, 
 - a troca de câmera foi procurada em 25 vídeos de uma tomada só, entre eles os dos dois testes cegos, e em 4 vídeos de 25 s com trocas. Achou as 15 trocas e nenhuma troca falsa. Um dos vídeos de desenvolvimento, de um nadador só, tem 4 trocas de verdade, e o comando o conta inteiro, como antes.
 
 A regra da troca de câmera foi ajustada olhando esses mesmos vídeos (a exigência de imagem estável depois da troca entrou para descartar a espuma da largada e algo passando na frente da câmera), então esses números não medem como ela se sai em vídeos novos.
+
+Por fim, o detector foi trocado pelo treinado com os dados novos, e a conferência foi refeita nos 13 vídeos, com a detecção do detector atual que deu o erro de 1,10:
+
+- com o número de nadadores informado, o comando deu as mesmas trilhas da medida nos 79 nadadores, elemento a elemento, e a mesma contagem pelo respingo (a da rede não entra na comparação, porque a medida usa redes treinadas sem a prova medida, e o comando usa a rede final);
+- o detector, rodado de novo num dos vídeos, deu as mesmas caixas, byte a byte;
+- sem informar o número, a estimativa continuou acertando 12 dos 13 vídeos.
 
 O comando rodou só em CPU e em Python 3.12. O notebook, que tem as mesmas funções, rodou também em GPU e em Python 3.13 e deu as mesmas tabelas. A conferência mostra que o comando repete o notebook. Ela não mede desempenho.
 
