@@ -30,7 +30,7 @@ O notebook é o que treinou o detector anterior, só com as partes de treino. As
 
 ### Com os dados novos (o detector atual)
 
-**Quadros novos.** São 886 quadros de 28 vídeos de transmissões no YouTube, de 22 competições que não estão no conjunto público, com 3.155 caixas de nadador. A lista, com o endereço de cada vídeo e quantos quadros e caixas saíram dele, está em [`detector/fontes_dados_novos.csv`](detector/fontes_dados_novos.csv).
+**Quadros novos.** São 886 quadros de 28 vídeos de transmissões no YouTube, de 22 grupos de competição que não estão no conjunto público, com 3.155 caixas de nadador. A lista, com o endereço de cada vídeo e quantos quadros e caixas saíram dele, está em [`detector/fontes_dados_novos.csv`](detector/fontes_dados_novos.csv).
 
 - Os quadros foram tirados dos vídeos por um filtro que procura a cor da água. Quadros que não eram de natação de prova (polo aquático, saltos, nado artístico) foram retirados à mão.
 - As caixas foram sugeridas pelo detector anterior e corrigidas à mão, quadro a quadro. Ganha caixa o nadador na água, com o corpo visível e sem a espuma. Não ganham caixa quem está fora da água, quem está parado na água (antes da saída ou depois da chegada) e quem está em outra piscina.

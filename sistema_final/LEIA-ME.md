@@ -147,7 +147,7 @@ Os números estão no texto do TCC, com as ressalvas de cada um:
   - O erro médio foi de 2,08 braçadas por nadador com o detector atual (1,00 na borboleta e 3,16 no crawl) e de 2,58 com o anterior, que perdeu 2 dos 32 nadadores.
   - O erro maior que o de Paris vem da escolha da contagem: a rede achou ritmo irregular em 22 das 32 raias, e nelas valeu o respingo. Onde valeu a rede, o erro foi de 0,60; onde valeu o respingo, de 2,75.
 - Um primeiro teste cego, com uma versão anterior da etapa de raias, deu 2,75 braçadas numa prova inteira e 0,75 em vídeos de um nadador.
-- Duas pessoas contando os mesmos 33 nadadores discordam, em média, 0,46 braçada.
+- Duas pessoas contando os mesmos 33 nadadores discordam, em média, 0,45 braçada.
 
 ## Arquivos
 

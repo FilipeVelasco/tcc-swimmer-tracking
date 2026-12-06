@@ -8,7 +8,7 @@ Ele é o nosso Trabalho de Conclusão de Curso em Ciência da Computação no CE
 
 O sistema faz três coisas, uma depois da outra:
 
-1. **Acha os nadadores.** Um detector YOLO11m, que treinamos com um conjunto público de imagens e com quadros de transmissões de outras 22 competições, marcados por nós, marca uma caixa em volta de cada nadador em cada quadro.
+1. **Acha os nadadores.** Um detector YOLO11m, que treinamos com um conjunto público de imagens e com quadros de transmissões de outros 22 grupos de competição, marcados por nós, marca uma caixa em volta de cada nadador em cada quadro.
 2. **Acompanha cada um na sua raia.** O ByteTrack liga as caixas de um quadro ao outro, e uma regra simples garante um nadador por raia.
 3. **Conta as braçadas.** Uma rede pequena olha o movimento dentro da caixa de cada nadador e marca o instante de cada braçada. Quando o ritmo que ela encontra sai irregular, vale a contagem pelo respingo na água.
 
@@ -29,11 +29,11 @@ O sistema estima quantos nadadores aparecem (dá para informar com `--nadadores 
 | O que medimos | Resultado |
 |---|---|
 | Achar os nadadores (mAP@0,5, cada competição avaliada por um modelo que não a viu) | 0,730 (0,700 sem os quadros novos) |
-| Seguir os nadadores sem trocar um pelo outro (IDF1, num vídeo de 8 nadadores, com o detector anterior) | 97,9 |
+| Seguir os nadadores sem trocar um pelo outro (IDF1, num vídeo de 8 nadadores) | 96,5 (97,9 com o detector anterior) |
 | Contar as braçadas, nos vídeos usados no desenvolvimento | erro médio de 1,10 braçada por nadador¹ |
 | Contar as braçadas em provas que o sistema nunca tinha visto: Paris 2024, 32 nadadores, com o detector anterior | erro médio de 0,98 braçada por nadador² |
 | Contar as braçadas em provas que o sistema nunca tinha visto: Santiago 2023, 32 nadadores | erro médio de 2,08 braçadas por nadador² |
-| Para comparar: duas pessoas contando os mesmos nadadores | diferença média de 0,46 braçada |
+| Para comparar: duas pessoas contando os mesmos nadadores | diferença média de 0,45 braçada |
 
 ¹ Com o detector anterior, nas mesmas condições, era de 1,26. Para comparar os dois, cada trilha do detector atual recebe a raia da trilha do detector anterior com que mais coincide, se coincidir em pelo menos 20% dos quadros. Esse limite foi baixado de 50% depois de vermos o resultado, porque com 50% uma trilha certa e mais longa ficava sem raia; com 50%, o erro é de 1,21.
 
@@ -47,7 +47,8 @@ O sistema erra mais quando o desenho da transmissão (bandeiras, velocidades, no
 |---|---|
 | [`sistema_final/`](sistema_final/LEIA-ME.md) | O sistema, com os pesos do detector e da rede de contagem. |
 | [`treinamento/`](treinamento/LEIA-ME.md) | O código que treinou o detector e a rede de contagem. |
-| [`marcacoes_braçadas/`](marcacoes_braçadas/LEIA-ME.md) | As braçadas que marcamos à mão, vendo os vídeos. São o gabarito de tudo o que medimos. |
+| [`marcacoes_braçadas/`](marcacoes_braçadas/LEIA-ME.md) | As braçadas que marcamos à mão, vendo os vídeos. São o gabarito das contagens. |
+| [`avaliacao_rastreamento/`](avaliacao_rastreamento/LEIA-ME.md) | O gabarito de caixas e identidades de um vídeo, as trilhas de cada configuração e o programa que calcula as métricas de rastreamento. |
 
 Os vídeos não estão aqui, porque são de transmissões e de bancos de imagens. O LEIA-ME das marcações diz o que é cada arquivo.
 

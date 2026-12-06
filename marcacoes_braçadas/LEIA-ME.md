@@ -30,7 +30,7 @@ Só contam as marcas dentro destas janelas, em segundos do vídeo:
 | `yt_3`, tomada 1 | `bracadas_yt_3_filipe.csv` | 11,645 a 17,284 | borboleta | 8 |
 | `yt_3`, tomada 2 | `bracadas_yt_3_filipe.csv` | 22,556 a 28,929 | borboleta | 8 |
 
-Resultado: as duas pessoas discordam em média 0,46 braçada por nadador; contaram igual em 20 dos 33 e diferiram em até 1 braçada em 31.
+Resultado: as duas pessoas discordam em média 0,45 braçada por nadador; contaram igual em 20 dos 33 e diferiram em até 1 braçada em 31.
 
 ## `teste_cego_paris2024/`
 
