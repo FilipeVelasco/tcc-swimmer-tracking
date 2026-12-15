@@ -2,7 +2,7 @@
 
 Quantas braçadas cada nadador deu naquele trecho da prova? Técnicos contam isso à mão, olhando o vídeo, nadador por nadador. Este projeto tenta fazer a conta sozinho: recebe o vídeo de uma prova, encontra os nadadores, acompanha cada um na sua raia e conta as braçadas.
 
-Ele é o nosso Trabalho de Conclusão de Curso em Ciência da Computação no CEFET/RJ, feito por João Bello Accioly e Filipe Serra Velasco.
+Ele é o nosso Trabalho de Conclusão de Curso em Ciência da Computação na Universidade Federal de Ciência e Inovação do Rio de Janeiro (UFCI/RJ), feito por João Bello Accioly e Filipe Serra Velasco. O texto completo do trabalho está em [texto/TCC_Accioly_Velasco_2026.pdf](texto/TCC_Accioly_Velasco_2026.pdf).
 
 ## Como funciona
 
